@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>পাসপোর্ট ফর্ম এডিটর ও প্রিন্টার</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Toolbar (Hidden when printing) -->
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <span>পাসপোর্ট ফর্ম এডিটর</span>
+      </div>
+
+      <nav class="doc-tabs" role="tablist">
+        <button class="tab-btn active" data-doc="doc1" role="tab" aria-selected="true">
+          ১. অঙ্গীকারনামা (তথ্য সংশোধন)
+        </button>
+        <button class="tab-btn" data-doc="doc2" role="tab" aria-selected="false">
+          ২. পিতা/মাতার অনুমতিপত্র (অপ্রাপ্ত বয়স্ক)
+        </button>
+      </nav>
+    </div>
+
+    <div class="toolbar-right">
+      <div class="font-control" title="ফন্ট সাইজ সামঞ্জস্য করুন">
+        <span>ফন্ট:</span>
+        <button type="button" id="fontDecBtn" class="icon-btn" title="ছোট করুন">A-</button>
+        <span id="fontSizeLabel">100%</span>
+        <button type="button" id="fontIncBtn" class="icon-btn" title="বড় করুন">A+</button>
+      </div>
+
+      <button type="button" id="toggleSidebarBtn" class="btn btn-secondary">
+        ফর্ম প্যানেল
+      </button>
+
+      <button type="button" id="clearBtn" class="btn btn-danger-outline">
+        সব মুছুন
+      </button>
+
+      <button type="button" id="printBtn" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        প্রিন্ট / PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Quick Fill Form (Hidden when printing) -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-hint">
+        টিপস: বাম পাশের ফর্মে লিখুন অথবা সরাসরি ডান পাশের কাগজের খালি জায়গায় ক্লিক করে টাইপ করুন।
+      </div>
+
+      <!-- Form controls for Document 1 -->
+      <div class="form-panel" id="form-doc1">
+        <h3 class="panel-heading">অঙ্গীকারনামার তথ্য</h3>
+
+        <div class="field-group">
+          <label for="d1_name">আমি (আবেদনকারীর নাম)</label>
+          <input type="text" id="d1_name" data-bind="d1_name" placeholder="যেমন: মোঃ রহিম উদ্দিন">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="d1_father">পিতা</label>
+            <input type="text" id="d1_father" data-bind="d1_father" placeholder="পিতার নাম">
+          </div>
+          <div class="field-group">
+            <label for="d1_mother">মাতা</label>
+            <input type="text" id="d1_mother" data-bind="d1_mother" placeholder="মাতার নাম">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="d1_address">ঠিকানা</label>
+          <input type="text" id="d1_address" data-bind="d1_address" placeholder="গ্রাম/রাস্তা, ডাকঘর, উপজেলা, জেলা">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="d1_occupation">পেশা</label>
+            <input type="text" id="d1_occupation" data-bind="d1_occupation" placeholder="যেমন: ছাত্র / ব্যবসা">
+          </div>
+          <div class="field-group">
+            <label for="d1_religion">ধর্ম</label>
+            <input type="text" id="d1_religion" data-bind="d1_religion" placeholder="যেমন: ইসলাম">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="d1_nid">জাতীয় পরিচয়পত্র / জন্ম নিবন্ধন নম্বর</label>
+          <input type="text" id="d1_nid" data-bind="d1_nid" placeholder="NID বা জন্ম নিবন্ধন নম্বর">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="d1_passport">পাসপোর্ট নম্বর</label>
+            <input type="text" id="d1_passport" data-bind="d1_passport" placeholder="যেমন: A01234567">
+          </div>
+          <div class="field-group">
+            <label for="d1_issue_date">ইস্যুর তারিখ</label>
+            <input type="text" id="d1_issue_date" data-bind="d1_issue_date" placeholder="যেমন: ১০/০৫/২০২০">
+          </div>
+        </div>
+
+        <hr class="divider">
+        <h3 class="panel-heading">বর্তমান পাসপোর্টে প্রদর্শিত ভুল তথ্য</h3>
+
+        <div class="field-group">
+          <label for="d1_wrong_name">নাম (ভুল)</label>
+          <input type="text" id="d1_wrong_name" data-bind="d1_wrong_name" placeholder="পাসপোর্টে থাকা নাম">
+        </div>
+        <div class="field-group">
+          <label for="d1_wrong_father">পিতার নাম (ভুল)</label>
+          <input type="text" id="d1_wrong_father" data-bind="d1_wrong_father" placeholder="পাসপোর্টে থাকা পিতার নাম">
+        </div>
+        <div class="field-group">
+          <label for="d1_wrong_mother">মাতার নাম (ভুল)</label>
+          <input type="text" id="d1_wrong_mother" data-bind="d1_wrong_mother" placeholder="পাসপোর্টে থাকা মাতার নাম">
+        </div>
+        <div class="field-group">
+          <label for="d1_wrong_dob">জন্ম তারিখ (ভুল)</label>
+          <input type="text" id="d1_wrong_dob" data-bind="d1_wrong_dob" placeholder="যেমন: ০১/০১/১৯৯৫">
+        </div>
+
+        <hr class="divider">
+        <h3 class="panel-heading">জাতীয় পরিচয়পত্র/জন্ম সনদ অনুযায়ী প্রকৃত তথ্য</h3>
+
+        <div class="field-group">
+          <label for="d1_correct_name">নাম (সঠিক)</label>
+          <input type="text" id="d1_correct_name" data-bind="d1_correct_name" placeholder="সঠিক নাম">
+        </div>
+        <div class="field-group">
+          <label for="d1_correct_father">পিতার নাম (সঠিক)</label>
+          <input type="text" id="d1_correct_father" data-bind="d1_correct_father" placeholder="সঠিক পিতার নাম">
+        </div>
+        <div class="field-group">
+          <label for="d1_correct_mother">মাতার নাম (সঠিক)</label>
+          <input type="text" id="d1_correct_mother" data-bind="d1_correct_mother" placeholder="সঠিক মাতার নাম">
+        </div>
+        <div class="field-group">
+          <label for="d1_correct_dob">জন্ম তারিখ (সঠিক)</label>
+          <input type="text" id="d1_correct_dob" data-bind="d1_correct_dob" placeholder="যেমন: ০১/০১/১৯৯৬">
+        </div>
+      </div>
+
+      <!-- Form controls for Document 2 -->
+      <div class="form-panel hidden" id="form-doc2">
+        <h3 class="panel-heading">অফিস ও তারিখ (প্রয়োজনে পরিবর্তন করুন)</h3>
+
+        <div class="field-group">
+          <label for="d2_office">পাসপোর্ট অফিস</label>
+          <input type="text" id="d2_office" data-bind="d2_office" value="আঞ্চলিক পাসপোর্ট অফিস, ভোলা।">
+        </div>
+
+        <div class="field-group">
+          <label for="d2_memo">স্মারক নং</label>
+          <input type="text" id="d2_memo" data-bind="d2_memo" value="৫৮.০১.০০০.২০২.০৫.০০৮.১৯.২৮০">
+        </div>
+
+        <div class="field-group">
+          <div class="label-with-action">
+            <label for="d2_date">তারিখ</label>
+            <button type="button" id="todayBnBtn" class="mini-btn">আজকের তারিখ</button>
+          </div>
+          <input type="text" id="d2_date" data-bind="d2_date" value="১৯ ডিসেম্বর ২০২৪ খ্রি:।">
+        </div>
+
+        <hr class="divider">
+        <h3 class="panel-heading">সন্তানের তথ্য</h3>
+
+        <div class="field-group">
+          <label for="d2_child_name">অপ্রাপ্ত বয়স্ক সন্তানের নাম</label>
+          <input type="text" id="d2_child_name" data-bind="d2_child_name" placeholder="সন্তানের পূর্ণ নাম">
+        </div>
+
+        <div class="field-group">
+          <label for="d2_child_dob">জন্ম তারিখ</label>
+          <input type="text" id="d2_child_dob" data-bind="d2_child_dob" placeholder="যেমন: ১৫/০৮/২০১৫">
+        </div>
+
+        <div class="field-group">
+          <label for="d2_father_name">পিতার নাম</label>
+          <input type="text" id="d2_father_name" data-bind="d2_father_name" placeholder="পিতার পূর্ণ নাম">
+        </div>
+
+        <div class="field-group">
+          <label for="d2_mother_name">মাতার নাম</label>
+          <input type="text" id="d2_mother_name" data-bind="d2_mother_name" placeholder="মাতার পূর্ণ নাম">
+        </div>
+
+        <div class="field-group">
+          <label for="d2_reg_no">অনলাইন রেজিস্ট্রেশন নম্বর</label>
+          <input type="text" id="d2_reg_no" data-bind="d2_reg_no" placeholder="অনলাইন রেজিস্ট্রেশন নম্বর">
+        </div>
+
+        <hr class="divider">
+        <h3 class="panel-heading">অভিভাবকের যোগাযোগ</h3>
+
+        <div class="field-group">
+          <label for="d2_mobile">মোবাইল নম্বর</label>
+          <input type="text" id="d2_mobile" data-bind="d2_mobile" placeholder="যেমন: ০১৭XXXXXXXX">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Preview Canvas: Exact A4 Pages -->
+    <section class="preview-stage">
+      <!-- ==================== DOCUMENT 1: অঙ্গীকারনামা ==================== -->
+      <article class="a4-page doc1-page active-doc" id="page-doc1">
+        <div class="doc1-content">
+          <div class="doc1-header">
+            <h1 class="doc1-title">অঙ্গীকারনামা</h1>
+            <p class="doc1-subtitle">(পাসপোর্টের তথ্য পরিবর্তন/সংশোধন সংক্রান্ত)</p>
+          </div>
+
+          <p class="doc1-body-para">
+            আমি: <span class="blank-line w-name" contenteditable="true" data-bind="d1_name" spellcheck="false"></span>
+            পিতা: <span class="blank-line w-father" contenteditable="true" data-bind="d1_father" spellcheck="false"></span>
+            মাতা: <span class="blank-line w-mother" contenteditable="true" data-bind="d1_mother" spellcheck="false"></span>
+            ঠিকানা: <span class="blank-line w-address" contenteditable="true" data-bind="d1_address" spellcheck="false"></span>
+            পেশা: <span class="blank-line w-occ" contenteditable="true" data-bind="d1_occupation" spellcheck="false"></span>
+            ধর্ম: <span class="blank-line w-rel" contenteditable="true" data-bind="d1_religion" spellcheck="false"></span>
+            জাতীয়তা: বাংলাদেশী। জাতীয় পরিচয়পত্র নম্বর/জন্ম নিবন্ধন নম্বর (অপ্রাপ্ত বয়স্কদের ক্ষেত্রে)
+            <span class="blank-line w-nid" contenteditable="true" data-bind="d1_nid" spellcheck="false"></span>
+            এই মর্মে অঙ্গীকার করিতেছি যে, আমার পাসপোর্ট নম্বর:
+            <span class="blank-line w-pass" contenteditable="true" data-bind="d1_passport" spellcheck="false"></span>
+            ইস্যুর তারিখ:
+            <span class="blank-line w-issue" contenteditable="true" data-bind="d1_issue_date" spellcheck="false"></span>
+            এ আবেদনের সময় আমার নিজ নাম/পিতার নাম/মাতার নাম/জন্ম তারিখ ভুল লিপিবদ্ধ করা হইয়াছে। প্রকৃতপক্ষে আমার জাতীয় পরিচয়পত্র/জন্ম সনদ (অপ্রাপ্ত বয়স্কদের ক্ষেত্রে) অনুযায়ী আমার নিজ নাম/ পিতার নাম/মাতার নাম/জন্ম তারিখ এবং পাসপোর্টে উল্লিখিত নিজ নাম/ পিতার নাম/মাতার নাম/জন্ম তারিখ নিম্নরূপ:
+          </p>
+
+          <table class="doc1-table">
+            <thead>
+              <tr>
+                <th>বর্তমান পাসপোর্টে প্রদর্শিত ভুল তথ্য</th>
+                <th>জাতীয় পরিচয়পত্র/জন্ম সনদ অনুযায়ী প্রকৃত তথ্য</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="cell-flex">
+                    <span class="cell-label">নাম:</span>
+                    <span class="cell-input" contenteditable="true" data-bind="d1_wrong_name" spellcheck="false"></span>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-flex">
+                    <span class="cell-label">নাম:</span>
+                    <span class="cell-input" contenteditable="true" data-bind="d1_correct_name" spellcheck="false"></span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cell-flex">
+                    <span class="cell-label">পিতার নাম:</span>
+                    <span class="cell-input" contenteditable="true" data-bind="d1_wrong_father" spellcheck="false"></span>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-flex">
+                    <span class="cell-label">পিতার নাম:</span>
+                    <span class="cell-input" contenteditable="true" data-bind="d1_correct_father" spellcheck="false"></span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cell-flex">
+                    <span class="cell-label">মাতার নাম:</span>
+                    <span class="cell-input" contenteditable="true" data-bind="d1_wrong_mother" spellcheck="false"></span>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-flex">
+                    <span class="cell-label">মাতার নাম:</span>
+                    <span class="cell-input" contenteditable="true" data-bind="d1_correct_mother" spellcheck="false"></span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cell-flex">
+                    <span class="cell-label">জন্ম তারিখ:</span>
+                    <span class="cell-input" contenteditable="true" data-bind="d1_wrong_dob" spellcheck="false"></span>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-flex">
+                    <span class="cell-label">জন্ম তারিখ:</span>
+                    <span class="cell-input" contenteditable="true" data-bind="d1_correct_dob" spellcheck="false"></span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="doc1-closing-para">
+            উপর্যুক্ত অঙ্গীকারনামার যাবতীয় তথ্য সঠিক। ইহার কোন অংশ মিথ্যা নহে। আমি কোন তথ্য গোপন করি নাই। কোন মিথ্যা তথ্য দিয়া থাকিলে এই পরিবর্তন/সংশোধনজনিত কারণে ভবিষ্যতে কোন প্রকার আইনগত জটিলতা হইলে আমি দায়ী থাকিব।
+          </p>
+
+          <p class="doc1-closing-para doc1-sign-note">
+            আমি স্বেচ্ছায় ও স্বজ্ঞানে উপর্যুক্ত অঙ্গীকারনামার যাবতীয় মর্ম সম্যক অবগত হইয়া স্বাক্ষর প্রদান করিলাম।
+          </p>
+
+          <div class="doc1-signature">
+            <span class="doc1-signature-text">স্বাক্ষর/অভিভাবকের স্বাক্ষর (আবেদনকারী অপ্রাপ্ত বয়স্ক হইলে)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== DOCUMENT 2: পিতা/মাতার অনুমতিপত্র ==================== -->
+      <article class="a4-page doc2-page" id="page-doc2">
+        <div class="doc2-content">
+          <div class="doc2-address">
+            <div>বরাবর</div>
+            <div>সহকারী পরিচালক</div>
+            <div><span class="inline-edit" contenteditable="true" data-bind="d2_office" spellcheck="false">আঞ্চলিক পাসপোর্ট অফিস, ভোলা।</span></div>
+            <div class="doc2-subject">
+              বিষয়: <span class="doc2-subject-text">অপ্রাপ্ত বয়স্কদের পাসপোর্টের ক্ষেত্রে পিতা/মাতার অনুমতিপত্র।</span>
+            </div>
+          </div>
+
+          <div class="doc2-ref">
+            সূত্র: ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর ঢাকা। স্মারক নং- <span class="inline-edit" contenteditable="true" data-bind="d2_memo" spellcheck="false">৫৮.০১.০০০.২০২.০৫.০০৮.১৯.২৮০</span>
+          </div>
+
+          <div class="doc2-date">
+            তারিখ: <span class="inline-edit" contenteditable="true" data-bind="d2_date" spellcheck="false">১৯ ডিসেম্বর ২০২৪ খ্রি:।</span>
+          </div>
+
+          <div class="doc2-salutation">জনাব,</div>
+
+          <p class="doc2-body-para">
+            সবিনয় নিবেদন এই যে, আমি নিম্নস্বাক্ষরকারী আমার সন্তানের পাসপোর্ট করার জন্য সন্তানের স্বশরীরে হাজির হয়েছি। তার তথ্যাদি নিম্নরূপ:
+          </p>
+
+          <table class="doc2-table">
+            <tbody>
+              <tr>
+                <td class="doc2-col-label">অপ্রাপ্ত বয়স্ক সন্তানের নাম</td>
+                <td class="doc2-col-val">
+                  <div class="cell-input-full" contenteditable="true" data-bind="d2_child_name" spellcheck="false"></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="doc2-col-label">জন্ম তারিখ</td>
+                <td class="doc2-col-val">
+                  <div class="cell-input-full" contenteditable="true" data-bind="d2_child_dob" spellcheck="false"></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="doc2-col-label">পিতার নাম</td>
+                <td class="doc2-col-val">
+                  <div class="cell-input-full" contenteditable="true" data-bind="d2_father_name" spellcheck="false"></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="doc2-col-label">মাতার নাম</td>
+                <td class="doc2-col-val">
+                  <div class="cell-input-full" contenteditable="true" data-bind="d2_mother_name" spellcheck="false"></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="doc2-col-label">অনলাইন রেজিস্ট্রেশন নম্বর</td>
+                <td class="doc2-col-val">
+                  <div class="cell-input-full" contenteditable="true" data-bind="d2_reg_no" spellcheck="false"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="doc2-closing-para">
+            এমতাবস্থায়, আমার সন্তানের বর্ণিত তথ্য উল্লেখপূর্বক পাসপোর্ট প্রদানে আমি সম্মতি প্রদান করছি বিধায় তার আবেদন গ্রহনে আপনার মর্জি হয়।
+          </p>
+
+          <div class="doc2-signoff">
+            <div class="doc2-nibedok">নিবেদক</div>
+
+            <div class="doc2-sig-space"></div>
+
+            <div>(পিতা/মাতার স্বাক্ষর)</div>
+            <div class="doc2-mobile-row">
+              মোবাইল নম্বর: - <span class="inline-edit doc2-mobile-input" contenteditable="true" data-bind="d2_mobile" spellcheck="false"></span>
+            </div>
+            <div>সংযুক্তি।</div>
+            <div>১) অনলাইন জন্ম সনদের ফটোকপি।</div>
+            <div>২) পিতা/মাতার এনআইডির ফটোকপি।</div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
